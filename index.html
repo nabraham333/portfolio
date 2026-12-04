@@ -27,43 +27,42 @@
 <li><a href="assignment4.html">Assignment 4</a></li>
 <li><a href="assignment5.html">Assignment 5</a></li>
 </ul>
-<ul class="icons">
-<li><a href="https://github.com/nabraham333" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-</ul>
+<ul class="icons"><li><a href="https://github.com/nabraham333" class="icon brands fa-github"><span class="label">GitHub</span></a></li></ul>
 </nav>
 <div id="main">
 <article class="post featured">
 <header class="major">
 <span class="date">September 13, 2026</span>
 <h2>Online Food Ordering<br />Data Visualization</h2>
-<p>Exploratory analysis of customer demographics, ordering behavior, and feedback patterns.<br />
+<p>This project looks at customer age, occupation, monthly income, ordering behavior, and feedback using 388 survey responses.<br />
 Source: <a href="https://www.kaggle.com/datasets/srisyra02/online-food-ordering-dataset">Kaggle — Online Food Ordering Dataset</a></p>
 <h3>Chart 1: Distribution of Customer Age</h3>
-<p>Most customers fall between 22 and 25 years old, indicating a younger customer base.</p>
+<p>The largest age group in the dataset is 23-year-olds, followed by customers aged 22, 25, and 24.</p>
 </header>
 <div id="chart1" style="width:100%;overflow-x:auto;"></div>
 </article>
-<article class="post featured"><header class="major"><h3>Chart 2: Orders by Occupation (Reorder Status)</h3><p>Students place the most orders, with a high reorder rate, followed by employees and self-employed customers.</p></header><div id="chart2" style="width:100%;overflow-x:auto;"></div></article>
-<article class="post featured"><header class="major"><h3>Chart 3: Monthly Income vs Reorder Status</h3><p>Customers with no income account for the most orders, while reorder rates stay high across income levels.</p></header><div id="chart3" style="width:100%;overflow-x:auto;"></div></article>
-<article class="post featured"><header class="major"><h3>Chart 4: Feedback Distribution by Gender</h3><p>Both male and female customers left mostly positive feedback.</p></header><div id="chart4" style="width:100%;overflow-x:auto;"></div></article>
-<article class="post featured">
-<header class="major">
-<h2><a href="assignment5.html">Assignment 5: Michigan Overdose Disparities</a></h2>
-<p>Explore Michigan Department of Health and Human Services data on overdose disparities, including fatal overdose rates, emergency department visit trends, and EMS transport refusal.</p>
-</header>
-<ul class="actions special"><li><a href="assignment5.html" class="button">View Assignment 5</a></li></ul>
-</article>
+<article class="post featured"><header class="major"><h3>Chart 2: Ordering Behavior by Occupation</h3><p>Students make up the largest group in the survey and have the highest number of customers who reported ordering food.</p></header><div id="chart2" style="width:100%;overflow-x:auto;"></div></article>
+<article class="post featured"><header class="major"><h3>Chart 3: Ordering Behavior by Monthly Income</h3><p>Customers reporting no income are the largest group in the dataset. The chart compares their ordering responses with the other income groups.</p></header><div id="chart3" style="width:100%;overflow-x:auto;"></div></article>
+<article class="post featured"><header class="major"><h3>Chart 4: Feedback Distribution by Gender</h3><p>Positive feedback is more common than negative feedback among both male and female respondents.</p></header><div id="chart4" style="width:100%;overflow-x:auto;"></div></article>
+<article class="post featured"><header class="major"><h2><a href="assignment5.html">Assignment 5: Michigan Overdose Disparities</a></h2><p>Explore Michigan Department of Health and Human Services data on overdose disparities, including fatal overdose rates, emergency department visit trends, and EMS transport refusal.</p></header><ul class="actions special"><li><a href="assignment5.html" class="button">View Assignment 5</a></li></ul></article>
 </div>
-
 <div id="copyright"><ul><li>&copy; Neenu Abraham</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul></div>
 </div>
 <script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.scrollex.min.js"></script><script src="assets/js/jquery.scrolly.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script>
 <script>
-const common={$schema:"https://vega.github.io/schema/vega-lite/v5.json"};
-const spec1={...common,data:{values:[18,19,20,20,20,21,21,22,22,22,22,23,23,23,23,24,24,24,25,25,25,26,26,27,27,28,28,29,30,31,32,33].map(Age=>({Age}))},mark:{type:"bar",tooltip:true},encoding:{x:{bin:true,field:"Age",type:"quantitative",title:"Age"},y:{aggregate:"count",type:"quantitative",title:"Customers"}},width:"container",height:350};
-const spec2={...common,data:{values:[["Student","Yes",176],["Student","No",19],["Employee","Yes",68],["Employee","No",12],["Self Employed","Yes",40],["Self Employed","No",3],["Housewife","Yes",15],["Housewife","No",4]].map(([Occupation,Output,Count])=>({Occupation,Output,Count}))},mark:{type:"bar",tooltip:true},encoding:{x:{field:"Occupation",type:"nominal"},y:{field:"Count",type:"quantitative"},color:{field:"Output",type:"nominal"},xOffset:{field:"Output"}},width:"container",height:350};
-const spec3={...common,data:{values:[["No Income","Yes",187],["No Income","No",17],["Below Rs.10000","Yes",54],["Below Rs.10000","No",12],["10001 to 25000","Yes",41],["10001 to 25000","No",7],["25001 to 50000","Yes",27],["25001 to 50000","No",4],["More than 50000","Yes",12],["More than 50000","No",4]].map(([Income,Output,Count])=>({Income,Output,Count}))},mark:{type:"bar",tooltip:true},encoding:{x:{field:"Income",type:"nominal",sort:["No Income","Below Rs.10000","10001 to 25000","25001 to 50000","More than 50000"]},y:{field:"Count",type:"quantitative"},color:{field:"Output",type:"nominal"},xOffset:{field:"Output"}},width:"container",height:350};
-const spec4={...common,data:{values:[["Male","Positive",167],["Male","Negative",23],["Female","Positive",154],["Female","Negative",44]].map(([Gender,Feedback,Count])=>({Gender,Feedback,Count}))},mark:{type:"bar",tooltip:true},encoding:{x:{field:"Gender",type:"nominal"},y:{field:"Count",type:"quantitative"},color:{field:"Feedback",type:"nominal"},xOffset:{field:"Feedback}},width:"container",height:350};
-vegaEmbed("#chart1",spec1);vegaEmbed("#chart2",spec2);vegaEmbed("#chart3",spec3);vegaEmbed("#chart4",spec4);
+const base = {$schema:"https://vega.github.io/schema/vega-lite/v5.json"};
+const ageData = [{"Age":18,"Customers":1},{"Age":19,"Customers":4},{"Age":20,"Customers":9},{"Age":21,"Customers":23},{"Age":22,"Customers":57},{"Age":23,"Customers":73},{"Age":24,"Customers":50},{"Age":25,"Customers":52},{"Age":26,"Customers":35},{"Age":27,"Customers":21},{"Age":28,"Customers":15},{"Age":29,"Customers":14},{"Age":30,"Customers":9},{"Age":31,"Customers":8},{"Age":32,"Customers":16},{"Age":33,"Customers":1}];
+const occupationData = [{"Occupation":"Employee","No":42,"Yes":76},{"Occupation":"House wife","No":2,"Yes":7},{"Occupation":"Self Employeed","No":20,"Yes":34},{"Occupation":"Student","No":23,"Yes":184}];
+const incomeData = [{"Monthly Income":"10001 to 25000","No":13,"Yes":32},{"Monthly Income":"25001 to 50000","No":27,"Yes":42},{"Monthly Income":"Below Rs.10000","No":6,"Yes":19},{"Monthly Income":"More than 50000","No":18,"Yes":44},{"Monthly Income":"No Income","No":23,"Yes":164}];
+const feedbackData = [{"Gender":"Female","Negative":27,"Positive":139},{"Gender":"Male","Negative":44,"Positive":178}];
+const commonConfig = {width:"container",height:350};
+const spec1 = {...base,...commonConfig,data:{values:ageData},mark:{type:"bar",tooltip:true},encoding:{x:{field:"Age",type:"ordinal",title:"Customer age",sort:"ascending"},y:{field:"Customers",type:"quantitative",title:"Number of customers"},tooltip:[{field:"Age",type:"ordinal"},{field:"Customers",type:"quantitative"}]}};
+const spec2 = {...base,...commonConfig,data:{values:occupationData},transform:[{fold:["Yes","No"],as:["Ordering","Responses"]}],mark:{type:"bar",tooltip:true},encoding:{x:{field:"Occupation",type:"nominal",title:"Occupation",sort:["Student","Employee","Self Employeed","House wife"]},y:{field:"Responses",type:"quantitative",title:"Number of responses"},color:{field:"Ordering",type:"nominal",title:"Ordering response",scale:{domain:["Yes","No"]}},xOffset:{field:"Ordering"}}};
+const spec3 = {...base,...commonConfig,data:{values:incomeData},transform:[{fold:["Yes","No"],as:["Ordering","Responses"]}],mark:{type:"bar",tooltip:true},encoding:{x:{field:"Monthly Income",type:"nominal",title:"Monthly income",sort:["No Income","Below Rs.10000","10001 to 25000","25001 to 50000","More than 50000"],axis:{labelAngle:-25}},y:{field:"Responses",type:"quantitative",title:"Number of responses"},color:{field:"Ordering",type:"nominal",title:"Ordering response",scale:{domain:["Yes","No"]}},xOffset:{field:"Ordering"}}};
+const spec4 = {...base,...commonConfig,data:{values:feedbackData},transform:[{fold:["Positive","Negative"],as:["Feedback","Responses"]}],mark:{type:"bar",tooltip:true},encoding:{x:{field:"Gender",type:"nominal",title:"Gender"},y:{field:"Responses",type:"quantitative",title:"Number of responses"},color:{field:"Feedback",type:"nominal",title:"Feedback",scale:{domain:["Positive","Negative"]}},xOffset:{field:"Feedback"}}};
+vegaEmbed("#chart1",spec1,{actions:false});
+vegaEmbed("#chart2",spec2,{actions:false});
+vegaEmbed("#chart3",spec3,{actions:false});
+vegaEmbed("#chart4",spec4,{actions:false});
 </script>
 </body></html>
